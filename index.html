@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Rozwoju Dziecka 2–18</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAF7;
+  --ink: #18160F;
+  --muted: #6B6659;
+  --rule: rgba(24,22,15,0.1);
+  --accent: #D4622A;
+  --accent-soft: #F5E8DF;
+  --green: #4A7C59;
+  --green-soft: #E4EDE7;
+  --gold: #8A6C1A;
+  --gold-soft: #F2EAD0;
+  --blue: #2A5580;
+  --blue-soft: #DDE8F2;
+  --card-bg: #FFFFFF;
+  --radius: 10px;
+  --shadow: 0 2px 16px rgba(24,22,15,0.07);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.65;
+  font-size: 15px;
+}
+
+/* ── HERO ───────────────────────────── */
+.hero {
+  background: var(--ink);
+  color: #FAFAF7;
+  padding: 64px 48px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  right: -60px; top: -60px;
+  width: 420px; height: 420px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.05);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+.hero h1 {
+  font-family: 'Lora', serif;
+  font-size: clamp(32px, 5vw, 62px);
+  font-weight: 700;
+  line-height: 1.08;
+  margin-bottom: 20px;
+  max-width: 680px;
+}
+.hero-sub {
+  font-size: 14px;
+  color: rgba(250,250,247,0.6);
+  max-width: 560px;
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+.hero-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.trait-badge {
+  background: rgba(250,250,247,0.07);
+  border: 1px solid rgba(250,250,247,0.13);
+  color: rgba(250,250,247,0.75);
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  letter-spacing: 0.3px;
+}
+
+/* ── NAV ────────────────────────────── */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--rule);
+  box-shadow: 0 1px 12px rgba(24,22,15,0.06);
+  display: flex;
+  overflow-x: auto;
+  padding: 0 32px;
+  gap: 0;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.nav-btn {
+  flex-shrink: 0;
+  padding: 16px 22px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: all .2s;
+  line-height: 1.3;
+}
+.nav-btn span {
+  display: block;
+  font-size: 10px;
+  color: rgba(107,102,89,0.55);
+  font-weight: 300;
+  margin-top: 1px;
+}
+.nav-btn:hover { color: var(--accent); }
+.nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ── LAYOUT ─────────────────────────── */
+.container { max-width: 980px; margin: 0 auto; padding: 56px 40px 80px; }
+
+.phase { display: none; }
+.phase.active { display: block; }
+
+/* ── PHASE HEADER ───────────────────── */
+.phase-header {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 36px;
+  margin-bottom: 52px;
+  align-items: start;
+}
+.phase-num {
+  font-family: 'Lora', serif;
+  font-size: 88px;
+  font-weight: 700;
+  color: rgba(24,22,15,0.05);
+  line-height: 1;
+  margin-bottom: -18px;
+}
+.phase-tag {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.phase-title {
+  font-family: 'Lora', serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.phase-intro { font-size: 14px; color: var(--muted); line-height: 1.8; }
+
+.science-box {
+  background: var(--green-soft);
+  border-left: 3px solid var(--green);
+  padding: 20px 22px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.science-box-label {
+  font-size: 9.5px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--green);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.science-box p { font-size: 12.5px; color: #3A5444; line-height: 1.8; }
+
+/* ── SECTION HEADING ────────────────── */
+.s-title {
+  font-family: 'Lora', serif;
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ── GOAL BOX ───────────────────────── */
+.goal-box {
+  background: var(--gold-soft);
+  border: 1px solid rgba(138,108,26,0.2);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 36px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.goal-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+.goal-text { font-size: 13.5px; color: var(--gold); line-height: 1.75; }
+.goal-text strong { font-weight: 600; display: block; margin-bottom: 3px; font-size: 14px; color: #5A440A; }
+
+/* ── TRAITS GRID ────────────────────── */
+.traits-section { margin-bottom: 44px; }
+.traits-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.tc {
+  background: var(--card-bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  transition: box-shadow .2s;
+}
+.tc:hover { box-shadow: var(--shadow); }
+.tc-label {
+  font-size: 9.5px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.tc-title {
+  font-family: 'Lora', serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.tc-body { font-size: 12.5px; color: var(--muted); line-height: 1.75; }
+.tc-body em { font-style: italic; color: var(--ink); font-weight: 400; }
+
+/* ── ACTIVITIES ─────────────────────── */
+.activities-section { margin-bottom: 44px; }
+.act-list { display: flex; flex-direction: column; gap: 10px; }
+.act-item {
+  background: var(--card-bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.act-dot {
+  width: 28px; height: 28px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.act-title { font-weight: 500; font-size: 13.5px; margin-bottom: 3px; }
+.act-body { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.act-link {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  cursor: default;
+}
+
+/* ── PARENTING ──────────────────────── */
+.parenting-section {
+  background: var(--ink);
+  border-radius: 14px;
+  padding: 36px 36px;
+  margin-bottom: 44px;
+  color: #FAFAF7;
+}
+.parenting-section .s-title {
+  color: #FAFAF7;
+  border-color: rgba(250,250,247,0.12);
+  margin-bottom: 20px;
+}
+.parenting-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.pc {
+  background: rgba(250,250,247,0.05);
+  border: 1px solid rgba(250,250,247,0.09);
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+.pc-label {
+  font-size: 9.5px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.pc-title {
+  font-family: 'Lora', serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #FAFAF7;
+  margin-bottom: 7px;
+}
+.pc p { font-size: 12.5px; color: rgba(250,250,247,0.6); line-height: 1.75; }
+
+/* ── DO / DONT ──────────────────────── */
+.dodont {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 44px;
+}
+.do-box, .dont-box {
+  border-radius: var(--radius);
+  padding: 22px 24px;
+}
+.do-box { background: var(--green-soft); border: 1px solid rgba(74,124,89,0.2); }
+.dont-box { background: var(--accent-soft); border: 1px solid rgba(212,98,42,0.2); }
+.dd-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.do-box .dd-label { color: var(--green); }
+.dont-box .dd-label { color: var(--accent); }
+.dd-item {
+  display: flex;
+  gap: 9px;
+  font-size: 12.5px;
+  margin-bottom: 8px;
+  line-height: 1.65;
+  align-items: flex-start;
+}
+.dd-icon { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+
+/* ── QUICK REF TABLE ────────────────── */
+.ref-table-wrap { margin-bottom: 48px; overflow-x: auto; }
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.ref-table th {
+  background: var(--ink);
+  color: #FAFAF7;
+  padding: 10px 16px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+.ref-table th:first-child { border-radius: 8px 0 0 0; }
+.ref-table th:last-child { border-radius: 0 8px 0 0; }
+.ref-table td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+  line-height: 1.65;
+  vertical-align: top;
+}
+.ref-table tr:last-child td { border-bottom: none; }
+.ref-table tr:nth-child(even) td { background: rgba(24,22,15,0.02); }
+.ref-table td:first-child { color: var(--ink); font-weight: 500; }
+
+/* ── RESPONSIVE ─────────────────────── */
+@media (max-width: 720px) {
+  .hero { padding: 40px 20px; }
+  .container { padding: 36px 20px 60px; }
+  .phase-header, .traits-grid, .parenting-grid, .dodont { grid-template-columns: 1fr; }
+  .phase-num { font-size: 56px; }
+  .sticky-nav { padding: 0 8px; }
+}
+
+/* ── FOOTER ─────────────────────────── */
+footer {
+  background: var(--ink);
+  color: rgba(250,250,247,0.35);
+  text-align: center;
+  padding: 28px 20px;
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  line-height: 1.8;
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Plan oparty na dowodach naukowych · 2–18 lat</div>
+  <h1>Jak wychować dziecko gotowe na dorosłe życie</h1>
+  <p class="hero-sub">Połączenie głębi psychologii rozwojowej z praktycznymi wskazówkami na co dzień. Oparty na teorii Eriksona, Piageta, Bandury, Dweck, Gottmana i Duckworth.</p>
+  <div class="hero-traits">
+    <span class="trait-badge">Otwartość</span>
+    <span class="trait-badge">Zdolności interpersonalne</span>
+    <span class="trait-badge">Pewność siebie</span>
+    <span class="trait-badge">Planowanie</span>
+    <span class="trait-badge">Organizacja pracy</span>
+    <span class="trait-badge">Kreatywność</span>
+    <span class="trait-badge">Odpowiedzialność</span>
+    <span class="trait-badge">Sprawczość</span>
+    <span class="trait-badge">Zdolność do ryzyka</span>
+    <span class="trait-badge">Orientacja na przyszłość</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="sticky-nav">
+  <button class="nav-btn active" onclick="show(0)">Etap I <span>2–6 lat · Fundament</span></button>
+  <button class="nav-btn" onclick="show(1)">Etap II <span>7–9 lat · Kompetencje</span></button>
+  <button class="nav-btn" onclick="show(2)">Etap III <span>10–12 lat · Głęboka praca</span></button>
+  <button class="nav-btn" onclick="show(3)">Etap IV <span>13–15 lat · Tożsamość</span></button>
+  <button class="nav-btn" onclick="show(4)">Etap V <span>16–18 lat · Dorosłość</span></button>
+  <button class="nav-btn" onclick="show(5)">Szybki przewodnik <span>10 cech · streszczenie</span></button>
+</nav>
+
+<div class="container">
+
+<!-- ══════════════════════════════════════
+     ETAP I · 2–6 lat
+═══════════════════════════════════════ -->
+<div class="phase active" id="p0">
+
+  <div class="phase-header">
+    <div>
+      <div class="phase-num">I</div>
+      <div class="phase-tag">2–6 lat</div>
+      <div class="phase-title">Fundament bezpiecznej bazy</div>
+      <p class="phase-intro">Mózg dziecka tworzy ponad milion połączeń synaptycznych na sekundę. To najszybszy wzrost neuronalny w życiu — fundamenty osobowości układają się trwale. Erikson: faza "autonomia vs. wstyd" — dziecko uczy się, że może działać samodzielnie i że świat jest bezpieczny.</p>
+    </div>
+    <div class="science-box">
+      <div class="science-box-label">Podstawy naukowe</div>
+      <p>Teoria przywiązania Bowlby'ego: bezpieczna baza jest warunkiem koniecznym eksploracji. Bandura: poczucie własnej skuteczności buduje się przez pierwsze doświadczenia "Ja potrafię". Sandseter (2011): <em>risky play</em> jest biologicznie potrzebna do kalibracji lęku. Piaget: myślenie przedoperacyjne — nauka przez bezpośrednie doświadczenie zmysłowe.</p>
+    </div>
+  </div>
+
+  <div class="goal-box">
+    <div class="goal-icon">🎯</div>
+    <div class="goal-text">
+      <strong>Główny cel etapu</strong>
+      Zbudować poczucie bezpieczeństwa, sprawstwa i ciekawości świata jako domyślnego trybu bycia. Wszystko inne z tej listy cech wynika z tych trzech fundamentów.
+    </div>
+  </div>
+
+  <div class="traits-section">
+    <div class="s-title">Jak rozwijać każdą cechę</div>
+    <div class="traits-grid">
+      <div class="tc">
+        <div class="tc-label">Otwartość</div>
+        <div class="tc-title">Ciekawość jako domyślny tryb</div>
+        <p class="tc-body">Nagradzaj pytania, nie odpowiedzi. "Co myślisz?" ważniejsze niż "wiesz co to jest?". Eksponuj na różnorodność — jedzenia, muzyki, przyrody. Zabawy <em>"co by było gdyby?"</em> z patykiem zamiast miecza stymulują wyobraźnię bez gotowych zabawek.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Zdolności interpersonalne</div>
+        <div class="tc-title">Komentowanie emocjonalne</div>
+        <p class="tc-body">Technika Gottmana: nazwij na głos co czuje dziecko i co czują inni. <em>"Widzę, że jesteś zły, bo kolega zabrał auto."</em> Zabawy w role, teatrzyki kukiełkowe. Kontakty z rówieśnikami w małych grupach — nie lekcja, ale plac zabaw.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Pewność siebie</div>
+        <div class="tc-title">Sprawczość przez małe sukcesy</div>
+        <p class="tc-body">Pozwól samodzielnie skończyć zadanie — nawet jeśli trwa długo i wychodzi krzywo. Dweck: chwal wysiłek, nie wynik. <em>"Bardzo się starałeś i dałeś radę"</em> zamiast <em>"jesteś taki zdolny"</em>. Unikaj wyręczania.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Kreatywność</div>
+        <div class="tc-title">Nuda jako katalizator</div>
+        <p class="tc-body">Materiały nieustrukturyzowane: glina, piasek, karton, pudełka. Nie pokazuj <em>"jak ma wyglądać"</em>. Amabile: zewnętrzne nagrody za kreatywność ją tłumią. Brak ciągłej stymulacji ekranami zmusza mózg do tworzenia własnych rozrywek.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Odpowiedzialność</div>
+        <div class="tc-title">Pierwsze realne obowiązki</div>
+        <p class="tc-body">3-latek może wkładać ubrania do pralki. 4-latek — podlewać roślinkę. 5-latek — nakrywać do stołu. Stałe, proste zadania z naturalną konsekwencją zaniedbania: <em>"Zapomniałeś podlać — kwiatek jest smutny."</em></p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Sprawczość</div>
+        <div class="tc-title">Realny wybór z realną konsekwencją</div>
+        <p class="tc-body">Bandura: poczucie własnej skuteczności rośnie przez doświadczenie, nie słowa. <em>"Buty teraz czy za 5 minut? Jeśli za 5 — nie zdążymy na plac."</em> Szanuj decyzje dziecka w bezpiecznych obszarach — nie pytaj pozornie.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Zdolność do ryzyka</div>
+        <div class="tc-title">Risky play jako biologiczna potrzeba</div>
+        <p class="tc-body">Sandseter: wspinanie, skakanie, przepadanie, "znikanie" — są biologicznie konieczne do regulacji lęku. Twoja reakcja na upadek uczy jak reagować na porażkę przez całe życie. Nie podbiegaj po każdym potknięciu.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Orientacja na przyszłość</div>
+        <div class="tc-title">Poczucie czasu i antycypacja</div>
+        <p class="tc-body">Rytuały oczekiwania: <em>"Jutro idziemy..."</em> Wizualne kalendarze. Krótkie odraczanie nagrody (2–3 dni). Mischel: zdolność odroczenia gratyfikacji ma związek z wynikami życiowymi — zacznij budować już teraz, małymi krokami.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="activities-section">
+    <div class="s-title">Praktyczne aktywności tygodnia</div>
+    <div class="act-list">
+      <div class="act-item">
+        <div class="act-dot">🧸</div>
+        <div>
+          <div class="act-title">Wolna zabawa nieustrukturyzowana (min. 2h dziennie, bez rodzica ze smartfonem)</div>
+          <p class="act-body">Gray (2013): swobodna zabawa to ewolucyjny mechanizm treningu negocjacji, kreatywności i regulacji emocji. Bez instrukcji, bez organizatora. Nawet nudno jest OK — z nudy rodzą się najlepsze pomysły.</p>
+        </div>
+      </div>
+      <div class="act-item">
+        <div class="act-dot">📖</div>
+        <div>
+          <div class="act-title">Czytanie interaktywne (20 min dziennie) — z pytaniami</div>
+          <p class="act-body">Nie czytaj — rozmawiaj o książce. <em>"Co czuje ta postać? Co byś zrobił na jej miejscu?"</em> Buduje teorię umysłu — fundamentalną zdolność rozumienia intencji innych ludzi. Najlepsza inwestycja w zdolności interpersonalne.</p>
+        </div>
+      </div>
+      <div class="act-item">
+        <div class="act-dot">🍳</div>
+        <div>
+          <div class="act-title">Wspólne gotowanie — dziecko jako realny współpracownik</div>
+          <p class="act-body">Mieszanie, sypanie, nakrywanie. Dziecko widzi realny efekt swojej pracy i czuje się częścią rodziny. Buduje sprawczość i odpowiedzialność szybciej niż jakakolwiek lekcja wychowawcza.</p>
+        </div>
+      </div>
+      <div class="act-item">
+        <div class="act-dot">🌿</div>
+        <div>
+          <div class="act-title">Opieka nad rośliną lub zwierzęciem (codzienny obowiązek)</div>
+          <p class="act-body">Odpowiedzialność za inną żywą istotę: <em>"Jeśli zapomnisz podlać — zwiędnie."</em> Kontakt z naturą obniża kortyzol i poprawia koncentrację. Proste, ale skuteczne narzędzie budowania empatii i regularności.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="parenting-section">
+    <div class="s-title">Styl wychowania</div>
+    <div class="parenting-grid">
+      <div class="pc">
+        <div class="pc-label">Podejście</div>
+        <div class="pc-title">Autorytatywny (nie autorytarny)</div>
+        <p>Baumrind: wysokie ciepło + wysokie wymagania = najlepsze wyniki. Zasady z wyjaśnieniem <em>"dlaczego"</em>, nie <em>"bo tak powiedziałem"</em>. Dziecko uczy się logiki norm, nie tylko posłuszeństwa.</p>
+      </div>
+      <div class="pc">
+        <div class="pc-label">Technika</div>
+        <div class="pc-title">Scaffolding — rusztowanie</div>
+        <p>Wygotski: dorosły działa tuż powyżej aktualnych możliwości, stopniowo wycofując pomoc. <em>"Spróbuj sam, jak nie wyjdzie — razem wymyślimy."</em> Nie przejmuj kontroli — towarzysz.</p>
+      </div>
+      <div class="pc">
+        <div class="pc-label">Reakcja na błąd</div>
+        <div class="pc-title">"Ciekawe — co poszło nie tak?"</div>
+        <p>Błąd to informacja, nie powód do wstydu. Twoja reakcja na porażkę dziecka buduje jego stosunek do ryzyka i niepowodzenia na następne 15 lat. Spokój rodzica = bezpieczeństwo dziecka.</p>
+      </div>
+      <div class="pc">
+        <div class="pc-label">Ekrany</div>
+        <div class="pc-title">Poniżej 2 lat — zero. 2–6 lat — max 1h/dzień</div>
+        <p>WHO, AAP: ekrany wypierają aktywności kluczowe dla rozwoju — zabawę, rozmowę, ruch. Każda godzina z ekranem to godzina mniej na budowanie połączeń przez bezpośrednie doświadczenie.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="dodont">
+    <div class="do-box">
+      <div class="dd-label">✓ Rób</div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Chwal wysiłek i strategię, nie wynik ani talent</span></div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Pozwól skończyć samodzielnie — nawet krzywo</span></div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Dawaj realne wybory z realnymi konsekwencjami</span></div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Pozwól na ryzykowną zabawę fizyczną</span></div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Nazywaj emocje swoje i dziecka głośno</span></div>
+    </div>
+    <div class="dont-box">
+      <div class="dd-label">✗ Unikaj</div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Chwalenie: <em>"jesteś taki mądry/zdolny"</em> — tworzy lęk przed trudnymi zadaniami</span></div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Ratowanie z każdej frustracji — odbiera zdolność tolerowania niepowodzenia</span></div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Nadmiar zajęć zorganizowanych kosztem wolnej zabawy</span></div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Pozorny wybór: pytasz, ale i tak robisz po swojemu</span></div>
+    </div>
+  </div>
+
+</div><!-- /phase 0 -->
+
+
+<!-- ══════════════════════════════════════
+     ETAP II · 7–9 lat
+═══════════════════════════════════════ -->
+<div class="phase" id="p1">
+
+  <div class="phase-header">
+    <div>
+      <div class="phase-num">II</div>
+      <div class="phase-tag">7–9 lat</div>
+      <div class="phase-title">Eksploracja norm i kompetencji</div>
+      <p class="phase-intro">Erikson: faza <em>"pracowitość vs. poczucie niższości"</em>. Dziecko po raz pierwszy konfrontuje swoje możliwości z zewnętrznymi standardami — szkoła, sport, rówieśnicy. Tożsamość buduje się przez <em>"jestem dobry w..."</em> Kluczowe: doświadczenie realnej kompetencji, nie tylko pochwał.</p>
+    </div>
+    <div class="science-box">
+      <div class="science-box-label">Podstawy naukowe</div>
+      <p>Funkcje wykonawcze (planowanie, pamięć robocza, kontrola impulsów) stają się dostępne do treningu. Dweck: growth mindset — skupienie na wysiłku, nie talencie, jest kluczem do wytrwałości. Hidi & Renninger: zainteresowanie jest silniejszym predyktorem osiągnięć niż zdolności. Zimmerman: samoregulacja w nauce musi być aktywnie ćwiczona.</p>
+    </div>
+  </div>
+
+  <div class="goal-box">
+    <div class="goal-icon">🎯</div>
+    <div class="goal-text">
+      <strong>Główny cel etapu</strong>
+      Rozwinąć sumienność, organizację i umiejętność współpracy w grupie. Dziecko powinno zacząć przejmować odpowiedzialność za własne działania i widzieć bezpośredni związek między wysiłkiem a wynikiem.
+    </div>
+  </div>
+
+  <div class="traits-section">
+    <div class="s-title">Jak rozwijać każdą cechę</div>
+    <div class="traits-grid">
+      <div class="tc">
+        <div class="tc-label">Planowanie i organizacja</div>
+        <div class="tc-title">Dziecko planuje swój tydzień</div>
+        <p class="tc-body">Wspólne tworzenie tygodniowego kalendarza — dziecko decyduje o kolejności odrabiania lekcji. Wizualne listy zadań na lodówce. Kiedy zapomni o zadaniu domowym — pozwól ponieść konsekwencje w szkole. Uczy lepiej niż przypominanie.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Odpowiedzialność</div>
+        <div class="tc-title">Rozszerzone obowiązki domowe</div>
+        <p class="tc-body">Whitebread: dzieci z realnymi obowiązkami domowymi mają wyższy poziom samoregulacji. Stałe zadania z realnym wpływem: zmywanie, pranie, zakupy z listą. <em>Natural consequences</em> zamiast kar — wynikające z logiki sytuacji.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Zdolności interpersonalne</div>
+        <div class="tc-title">Konflikt jako lekcja, nie problem</div>
+        <p class="tc-body">Nie rozwiązuj konfliktów za dziecko. Ucz kroków: <em>nazwij co czujesz → powiedz czego chcesz → zapytaj czego chce kolega</em>. Gottman: dzieci z <em>emotion coaching</em> mają lepsze wyniki akademickie i społeczne przez całe życie.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Pewność siebie</div>
+        <div class="tc-title">Mistrzostwo w jednej dziedzinie</div>
+        <p class="tc-body">Ericsson: wczesne doświadczenie głębokiego angażowania się w jedną dyscyplinę buduje poczucie kompetencji i wytrwałości. Sport, instrument, szachy — cokolwiek z regularną praktyką i widocznym postępem. Nie za dużo naraz.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Kreatywność</div>
+        <div class="tc-title">Projekty z otwartym końcem</div>
+        <p class="tc-body">Budowanie, Scratch, konstruowanie, rysowanie komiksów. Csikszentmihalyi: projekty na granicy możliwości generują <em>flow</em> — stan optymalnego zaangażowania, który buduje miłość do głębokiej pracy. Nie poprawiaj rysunków dziecka.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Sprawczość</div>
+        <div class="tc-title">Realny wpływ na decyzje rodzinne</div>
+        <p class="tc-body">Angażuj w prawdziwe decyzje: dokąd pojechać na weekend, co gotować w niedzielę. Dziecko widzi, że jego zdanie coś zmienia — to fundamentalne. Bandura: poczucie sprawczości eksploduje przez realne działanie, nie naśladownictwo.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Zdolność do ryzyka</div>
+        <div class="tc-title">Sport i wyzwania z kalkulowanym ryzykiem</div>
+        <p class="tc-body">Wspinaczka, skateboard, narty — aktywności gdzie można się przewrócić, ale nie poważnie skrzywdzić. <em>"Jeśli dziecko nigdy nie spadnie z roweru, nie nauczy się jak wstać."</em> Uczą oceny ryzyka, nie tylko odwagi.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Orientacja na przyszłość</div>
+        <div class="tc-title">Pierwsze cele z śledzeniem postępu</div>
+        <p class="tc-body">Locke & Latham: konkretne, mierzalne cele zwiększają wysiłek i wytrwałość nawet u dzieci. Wizualizacja postępu: słoik z kulkami, pasek na lodówce. <em>"Za 3 tygodnie nauczę się tej piosenki."</em> Nie za duże, nie za małe cele.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="activities-section">
+    <div class="s-title">Praktyczne aktywności tygodnia</div>
+    <div class="act-list">
+      <div class="act-item">
+        <div class="act-dot">⚽</div>
+        <div>
+          <div class="act-title">Sport zespołowy (2–3x w tygodniu) — niekoniecznie wyczynowo</div>
+          <p class="act-body">Piłka, koszykówka, siatkówka. Sport uczy negocjowania ról, przyjmowania krytyki trenera, zależności od innych i wygrywania/przegrywania z klasą. Niezastąpiony trening zdolności interpersonalnych i odporności na porażkę.</p>
+        </div>
+      </div>
+      <div class="act-item">
+        <div class="act-dot">🎲</div>
+        <div>
+          <div class="act-title">Gry strategiczne i planszowe (min. 1–2x w tygodniu)</div>
+          <p class="act-body">Szachy, Catan, Carcassonne, gry karciane — uczą przewidywania konsekwencji, analizy ruchów przeciwnika i akceptowania przegranej. Ważne: graj poważnie, nie daj wygrać celowo — dziecko czuje fałsz i traci motywację.</p>
+        </div>
+      </div>
+      <div class="act-item">
+        <div class="act-dot">🔧</div>
+        <div>
+          <div class="act-title">Projekt DIY / hobby z budowaniem czegoś od zera</div>
+          <p class="act-body">Modelarstwo, Lego Technic, Scratch, szycie, elektronika. Projekt powinien być wystarczająco trudny, żeby wymagał wysiłku. Dziecko widzi, że praca przynosi wymierny efekt — to najbardziej bezpośredni trening sprawczości.</p>
+        </div>
+      </div>
+      <div class="act-item">
+        <div class="act-dot">💰</div>
+        <div>
+          <div class="act-title">Kieszonkowe + własny budżet na przyjemności</div>
+          <p class="act-body">Stała kwota tygodniowa. Niech wydaje jak chce — i niech żałuje złych decyzji. Nie uzupełniaj jeśli wyda za szybko. Waitz: finansowa odpowiedzialność w 7–9 lat buduje rozumienie odraczania gratyfikacji i planowania lepiej niż teoria.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="parenting-section">
+    <div class="s-title">Styl wychowania</div>
+    <div class="parenting-grid">
+      <div class="pc">
+        <div class="pc-label">Zmiana roli</div>
+        <div class="pc-title">Z dyrektora do mentora</div>
+        <p>Zamiast sprawdzać zadanie — pytaj <em>"co było trudne, jak ci poszło?"</em>. Dziecko powinno zacząć przejmować odpowiedzialność za własną naukę. Twoja rola to konsultant, nie menedżer.</p>
+      </div>
+      <div class="pc">
+        <div class="pc-label">Chwalenie</div>
+        <div class="pc-title">Growth mindset na co dzień</div>
+        <p>Dweck: <em>"Jak długo nad tym siedziałeś? Świetna strategia"</em> zamiast <em>"jesteś taki zdolny"</em>. Chwal wysiłek, proces i strategię — nie wynik ani talent. To zmienia stosunek do trudności na całe życie.</p>
+      </div>
+      <div class="pc">
+        <div class="pc-label">Błędy i porażki</div>
+        <div class="pc-title">Analiza po fakcie, nie interwencja przed</div>
+        <p>Gdy dziecko poniesie porażkę: <em>"Co się wydarzyło? Co zrobiłbyś inaczej?"</em> Nie ratuj wcześniej. Duckworth: grit buduje się przez przechodzenie przez trudność, nie jej omijanie.</p>
+      </div>
+      <div class="pc">
+        <div class="pc-label">Relacja</div>
+        <div class="pc-title">Kolacja bez telefonu — codziennie</div>
+        <p>Gottman: 5 pozytywnych interakcji na 1 negatywną to "magiczny stosunek". Regularne, niepodzielne uwagi — bez telefonu, bez TV — są najsilniejszym budulcem bezpiecznego przywiązania w tym wieku.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="dodont">
+    <div class="do-box">
+      <div class="dd-label">✓ Rób</div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Pozwól ponieść konsekwencje zapomnienia o zadaniu domowym</span></div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Graj poważnie w gry — nie daj wygrać celowo</span></div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Daj kieszonkowe i pozwól na błędne decyzje finansowe</span></div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Zaangażuj w decyzje rodzinne gdzie zdanie ma realny wpływ</span></div>
+    </div>
+    <div class="dont-box">
+      <div class="dd-label">✗ Unikaj</div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Interweniowania w każdy konflikt rówieśniczy — helicopter parenting</span></div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Nagradzania finansowego za oceny — niszczy wewnętrzną motywację</span></div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Zbyt wielu zajęć zorganizowanych — nie zostaje czasu na nudę i inicjatywę</span></div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Zmuszania do rezygnacji z hobby po pierwszej trudności</span></div>
+    </div>
+  </div>
+
+</div><!-- /phase 1 -->
+
+
+<!-- ══════════════════════════════════════
+     ETAP III · 10–12 lat
+═══════════════════════════════════════ -->
+<div class="phase" id="p2">
+
+  <div class="phase-header">
+    <div>
+      <div class="phase-num">III</div>
+      <div class="phase-tag">10–12 lat</div>
+      <div class="phase-title">Głęboka praca i poczucie tożsamości</div>
+      <p class="phase-intro">Przedpokój adolescencji. Funkcje poznawcze są już wystarczająco dojrzałe do abstrakcyjnego myślenia i złożonego planowania. Dziecko zaczyna pytać <em>"kim jestem?"</em> — i szukać odpowiedzi przez pryzmat rówieśników. To ostatni okres spokojnej intensywności przed burzą hormonalną.</p>
+    </div>
+    <div class="science-box">
+      <div class="science-box-label">Podstawy naukowe</div>
+      <p>Harter: samoocena w tym wieku opiera się na kompetencji w ważnych dla siebie dziedzinach. Deci & Ryan: autonomia, kompetencja i relacja to trzy potrzeby napędzające wewnętrzną motywację. Newport: zdolność do głębokiej, skupionej pracy jest nawykiem, który można i trzeba budować wcześnie. Damon: poczucie celu <em>beyond the self</em> jest kluczowym predyktorem wytrwałości.</p>
+    </div>
+  </div>
+
+  <div class="goal-box">
+    <div class="goal-icon">🎯</div>
+    <div class="goal-text">
+      <strong>Główny cel etapu</strong>
+      Rozwinąć zdolność do głębokiej, długotrwałej pracy nad projektem własnym. Zbudować pierwsze doświadczenie inicjatywy i organizacji wielotygodniowego zadania bez zewnętrznego nadzoru.
+    </div>
+  </div>
+
+  <div class="traits-section">
+    <div class="s-title">Jak rozwijać każdą cechę</div>
+    <div class="traits-grid">
+      <div class="tc">
+        <div class="tc-label">Planowanie i organizacja</div>
+        <div class="tc-title">Własny system zarządzania zadaniami</div>
+        <p class="tc-body">Wprowadź do prostego GTD: lista zadań + tygodniowy przegląd. Pozwól wybrać własne narzędzia — papier, Notion, aplikacja. Uczysz nawyku, nie systemu. Nauka pracy projektowej: deadline, etapy, zasoby. Kiedy system się posypie — dyskutuj, nie naprawiaj za dziecko.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Sprawczość i odpowiedzialność</div>
+        <div class="tc-title">Projekt z realną odpowiedzialnością</div>
+        <p class="tc-body">Organizacja czegoś samodzielnie: urodziny, wyjazd klasowy, zbiórka charytatywna, mały biznes na bazarze. Odpowiedzialność za wynik, nie tylko za staranie. Błędy mają realne konsekwencje — i realne lekcje. Nie ratuj w ostatniej chwili.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Otwartość</div>
+        <div class="tc-title">Celowa ekspozycja na inne perspektywy</div>
+        <p class="tc-body">Podróże, spotkania z różnymi profesjonalistami, czytanie biografii ludzi z różnych światów. Dyskusje przy stole: <em>"Co o tym myślisz i dlaczego?"</em> Ucz argumentowania, nie tylko posiadania opinii. <em>Steel-manning</em>: przedstaw pozycję przeciwnika najlepiej jak możesz.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Pewność siebie</div>
+        <div class="tc-title">Publiczne prezentacje i debata</div>
+        <p class="tc-body">Debaty szkolne, prezentacje projektów, Toastmasters Junior. Lęk przed publicznym wystąpieniem jest powszechny — oswojenie go teraz chroni na całe życie. Zacznij od bezpiecznej grupy (rodzina). Stopniowo rozszerzaj publiczność.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Kreatywność</div>
+        <div class="tc-title">Łączenie dziedzin, nie specjalizacja</div>
+        <p class="tc-body">Root-Bernstein: najwybitniejsi naukowcy mają regularne hobby artystyczne. Kreatywność to transfer między domenami. Zachęcaj do łączenia: muzyka + matematyka, kod + sztuka, sport + strategia. Nie forsuj jednej ścieżki.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Zdolność do ryzyka</div>
+        <div class="tc-title">Wyzwania poza strefą komfortu</div>
+        <p class="tc-body">Obozy survivalowe, harcerstwo, trekkingi, nowe środowiska bez rodziców. Wygotski: działanie na granicy możliwości to jedyna droga do realnego rozwoju. Nie wysyłaj za daleko — ale wysyłaj. Mierzone oddalenie od bezpieczeństwa buduje.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Orientacja na przyszłość</div>
+        <div class="tc-title">Myślenie scenariuszowe</div>
+        <p class="tc-body"><em>"Jakim chcesz być człowiekiem za 10 lat?"</em> — nie co chcesz robić, ale jakim być. Frankl: sensotwórcze myślenie o przyszłości jest silniejszym motywatorem niż konkretne cele. Pierwsze regularne oszczędności z kieszonkowego.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Zdolności interpersonalne</div>
+        <div class="tc-title">Wolontariat i perspektywa poza "bańką"</div>
+        <p class="tc-body">Praca na rzecz innych — schronisko, pomoc starszym, zbiórka. Damon: poczucie celu <em>beyond the self</em> jest najsilniejszym predyktorem wytrwałości. Kontakt z ludźmi spoza bańki społecznej i kulturowej rozszerza empatię i pokorę.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="activities-section">
+    <div class="s-title">Praktyczne aktywności tygodnia</div>
+    <div class="act-list">
+      <div class="act-item">
+        <div class="act-dot">🏕️</div>
+        <div>
+          <div class="act-title">Obóz bez rodziców (min. 1–2 tygodnie w roku) — harcerstwo, sportowy, językowy</div>
+          <p class="act-body">Samodzielność w nowym środowisku, z nieznanymi rówieśnikami — niezastąpione laboratorium tożsamości i relacji. To często najważniejsze doświadczenie formacyjne wspominane przez całe życie. Nie wybieraj obozu — pozwól wybrać.</p>
+        </div>
+      </div>
+      <div class="act-item">
+        <div class="act-dot">💻</div>
+        <div>
+          <div class="act-title">Programowanie, robotyka lub inna strukturalna dyscyplina (min. 1x tyg.)</div>
+          <p class="act-body">Python, Arduino, szachy — dyscypliny gdzie logika jest widoczna i feedback natychmiastowy. Uczą myślenia algorytmicznego, debugowania (analiza błędów bez wstydu) i cierpliwości w rozwiązywaniu problemów.</p>
+        </div>
+      </div>
+      <div class="act-item">
+        <div class="act-dot">🤝</div>
+        <div>
+          <div class="act-title">Projekt społeczny lub wolontariat (min. 1x w miesiącu)</div>
+          <p class="act-body">Schronisko, zbiórka charytatywna, pomoc sąsiadce. Kontakt z rzeczywistością poza szkołą i domem. Buduje empatię, pokorę i zdolność komunikowania się z ludźmi poza grupą rówieśniczą.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="parenting-section">
+    <div class="s-title">Styl wychowania</div>
+    <div class="parenting-grid">
+      <div class="pc">
+        <div class="pc-label">Zmiana roli</div>
+        <div class="pc-title">Z mentora do konsultanta</div>
+        <p>Zamiast dawać rady — zadawaj pytania: <em>"Co masz do wyboru? Co się stanie jeśli...?"</em> Dziecko coraz częściej potrzebuje rozmówcy, nie instruktora. Buduj relację na dyskusji, nie dyrektywach.</p>
+      </div>
+      <div class="pc">
+        <div class="pc-label">Smartfon</div>
+        <div class="pc-title">Bez social media — flip phone lub ograniczony</div>
+        <p>Haidt (2024): smartfon z social media w 10–12 lat to zbyt wcześnie. Jeśli już telefon — bez TikToka, Instagrama. Wyjaśnij biologię uzależnienia od dopaminy — w tym wieku dziecko rozumie logikę.</p>
+      </div>
+      <div class="pc">
+        <div class="pc-label">Rozmowy</div>
+        <div class="pc-title">O prawdziwych sprawach, przy stole</div>
+        <p>Dyskutuj o polityce, etyce, historii, własnych błędach. Dziel się swoimi dylematami zawodowymi. Dziecko uczy się myślenia przez obserwację jak myślisz ty. Nie chroń go przed złożonością świata.</p>
+      </div>
+      <div class="pc">
+        <div class="pc-label">Modelowanie</div>
+        <div class="pc-title">Żyj zgodnie z tym co głosisz</div>
+        <p>Teoria społecznego uczenia się Bandury: dziecko robi to co widzisz, nie co mówisz. Twój stosunek do pracy, błędów, relacji, organizacji — to jest ich podręcznik. Nie musisz być ideałem — bądź autentyczny i refleksyjny.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="dodont">
+    <div class="do-box">
+      <div class="dd-label">✓ Rób</div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Organizuj doświadczenia bez rodziców — obozy, wycieczki klasowe</span></div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Angażuj w prawdziwe projekty z realną odpowiedzialnością za wynik</span></div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Dyskutuj przy stole o prawdziwych problemach świata</span></div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Opóźnij wprowadzenie smartfona z social media</span></div>
+    </div>
+    <div class="dont-box">
+      <div class="dd-label">✗ Unikaj</div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Smartfona z nieograniczonym dostępem do social media</span></div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Faworyzowania ocen szkolnych kosztem projektów własnych</span></div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Rozwiązywania konfliktów rówieśniczych przez rodziców zamiast przez dziecko</span></div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Braku doświadczeń bez rodziców — dziecko nie uczy się samodzielności</span></div>
+    </div>
+  </div>
+
+</div><!-- /phase 2 -->
+
+
+<!-- ══════════════════════════════════════
+     ETAP IV · 13–15 lat
+═══════════════════════════════════════ -->
+<div class="phase" id="p3">
+
+  <div class="phase-header">
+    <div>
+      <div class="phase-num">IV</div>
+      <div class="phase-tag">13–15 lat</div>
+      <div class="phase-title">Adolescencja — burza i poszukiwanie</div>
+      <p class="phase-intro">Mózg nastolatka jest dosłownie przebudowywany. Układ limbiczny (emocje, ryzyko) pracuje intensywnie, kora prefrontalna (hamowanie, planowanie) jeszcze nie. Jensen: to adaptacja ewolucyjna, nie patologia. Zadanie rodzica: być kotwicą, nie murem. Bądź dostępny — nie nachalny.</p>
+    </div>
+    <div class="science-box">
+      <div class="science-box-label">Podstawy naukowe</div>
+      <p>Jensen & Nutt (2013): mózg nastolatka jest biologicznie skłonny do szukania nowości i ryzyka. Steinberg: "dojrzałość psychospołeczna" buduje się przez doświadczenie, nie wiek biologiczny. Twenge (2017): nastolatki z silnymi relacjami z rodzicami i niskim użyciem smartfonów wykazują znacznie wyższy dobrostan psychiczny.</p>
+    </div>
+  </div>
+
+  <div class="goal-box">
+    <div class="goal-icon">🎯</div>
+    <div class="goal-text">
+      <strong>Główny cel etapu</strong>
+      Wspierać zdrowe moratorium tożsamościowe (Erikson) — eksperymentowanie z rolami i wartościami bez przedwczesnego zamykania. Nastolatek powinien zacząć odpowiadać na pytanie "kim jestem?" z własnej inicjatywy, nie przez przejęcie tożsamości rodziców.
+    </div>
+  </div>
+
+  <div class="traits-section">
+    <div class="s-title">Jak rozwijać każdą cechę</div>
+    <div class="traits-grid">
+      <div class="tc">
+        <div class="tc-label">Tożsamość i otwartość</div>
+        <div class="tc-title">Eksperymentowanie z rolami jest zdrowe</div>
+        <p class="tc-body">Erikson: zmiany zainteresowań, przyjaciół, stylów są normalnym procesem budowania tożsamości. Wspieraj eksplorację, nie nalegaj na stabilność. <em>"Dlaczego to cię pociąga?"</em> ważniejsze niż <em>"Myślisz że to poważne?"</em></p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Pewność siebie</div>
+        <div class="tc-title">Odporność na opinie innych</div>
+        <p class="tc-body">Ćwicz: <em>"Co ty o tym myślisz?"</em> przed <em>"Co powiedzą inni?"</em> Mentor poza rodziną — trener, nauczyciel, starszy kolega — jest kluczowy jako alternatywny autorytet. Twoja opinia o sobie musi być budowana od wewnątrz.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Planowanie</div>
+        <div class="tc-title">Projekt wielomiesięczny z własną inicjatywą</div>
+        <p class="tc-body">Start-up szkolny, produkcja muzyczna, badanie, kanał. Nauka zarządzania sobą w czasie długoterminowym — najtrudniejsza i najważniejsza umiejętność organizacyjna. Kiedy projekt się posypie — dyskutuj co poszło nie tak, nie ratuj.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Sprawczość i odpowiedzialność</div>
+        <div class="tc-title">Realne decyzje z realnymi konsekwencjami</div>
+        <p class="tc-body">Wybór szkoły, kierunku, zajęć — niech to będą prawdziwe decyzje nastolatka. Możesz doradzać, nie decydować. Lerner: sprawczość w adolescencji jest kluczowym predyktorem dobrostanu w dorosłości. Szanuj autonomię nawet gdy się nie zgadzasz.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Zdolność do ryzyka</div>
+        <div class="tc-title">Ryzyko twórcze vs. ryzyko destruktywne</div>
+        <p class="tc-body">Rozmawiaj o różnicy: ryzyko twórcze (nowy projekt, prezentacja, startup) vs. destruktywne (substancje, presja grupy). Kahneman: ucz kiedy słuchać intuicji, kiedy myśleć wolno. Logika "co jest najgorszą konsekwencją? jak prawdopodobna? jak odwracalna?"</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Zdolności interpersonalne</div>
+        <div class="tc-title">Dynamika grupowa i presja rówieśnicza</div>
+        <p class="tc-body">Rozmawiaj o tym co widzi w grupach rówieśniczych. Ucz rozróżniać przyjaciół od znajomych. Narzędzia: <em>"Co chciał osiągnąć ten człowiek mówiąc to?"</em> Cialdini: zasady wpływu — ucz jako narzędzie obrony, nie manipulacji.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Orientacja na przyszłość</div>
+        <div class="tc-title">Mentoring i shadowing zawodowe</div>
+        <p class="tc-body">Zorganizuj tygodniowe <em>shadowing</em> u kogoś kto robi coś interesującego — niekoniecznie twój zawód. Rozmowy z różnymi profesjonalistami. Konfrontacja wyobrażenia o pracy z rzeczywistością jest cenniejsza niż lekcje orientacji zawodowej.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Kreatywność</div>
+        <div class="tc-title">Tworzenie dla realnej publiczności</div>
+        <p class="tc-body">Blog, muzyka, kod, sztuka — cokolwiek z realnym odbiorcą poza rodziną. Zbieranie feedbacku i oddzielanie go od poczucia własnej wartości to kluczowa umiejętność twórcza. <em>"Krytykują pracę, nie ciebie."</em></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="activities-section">
+    <div class="s-title">Praktyczne aktywności tygodnia</div>
+    <div class="act-list">
+      <div class="act-item">
+        <div class="act-dot">🧑‍🏫</div>
+        <div>
+          <div class="act-title">Poważny mentor spoza rodziny — trener, nauczyciel, profesjonalista</div>
+          <p class="act-body">Rhodes (2002): mentoring ma udowodniony wpływ na akademicką i zawodową trajektorię w adolescencji. Nastolatek potrzebuje alternatywnego głosu. Dobrze dobrany mentor może zmienić trajektorię życia. Nie wybieraj za dziecko — pomóż znaleźć.</p>
+        </div>
+      </div>
+      <div class="act-item">
+        <div class="act-dot">💼</div>
+        <div>
+          <div class="act-title">Pierwsza praca lub projekt z realnym klientem (wakacje lub weekendy)</div>
+          <p class="act-body">Kelner, korepetycje, pomoc w firmie znajomego, sprzedaż rękodzieła. Kontakt z "prawdziwym światem" — klientami, pieniędzmi, wymaganiami nieznajomych. Nauka wartości pieniądza i radzenia sobie z trudnym klientem jest nieoceniona.</p>
+        </div>
+      </div>
+      <div class="act-item">
+        <div class="act-dot">🏋️</div>
+        <div>
+          <div class="act-title">Intensywna aktywność fizyczna (codziennie, dowolna forma)</div>
+          <p class="act-body">Ratey (2008): ćwiczenia fizyczne są najskuteczniejszym naturalnym środkiem na depresję, lęk i zaburzenia koncentracji w adolescencji. Siłownia, taniec, sporty walki, bieganie. Ciało zmienia się dramatycznie — ruch reguluje hormony i nastrój.</p>
+        </div>
+      </div>
+      <div class="act-item">
+        <div class="act-dot">🗣️</div>
+        <div>
+          <div class="act-title">Debaty szkolne lub klub dyskusyjny — ze strukturą argumentacji</div>
+          <p class="act-body">Niekoniecznie jako hobby — wystarczy kilka razy w roku. Wystawianie się na ocenę argumentów, nie osoby, buduje pewność siebie i zdolność artykułowania stanowiska. Zachęcaj do posiadania własnego zdania — nawet innego niż twoje.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="parenting-section">
+    <div class="s-title">Styl wychowania</div>
+    <div class="parenting-grid">
+      <div class="pc">
+        <div class="pc-label">Główna zasada</div>
+        <div class="pc-title">Bądź dostępny, nie nachalny</div>
+        <p>Nastolatek biologicznie się oddala — to normalne. Twoje zadanie: być gdy wróci. Nie ścigaj. Nie wymuszaj rozmów. Twórz sytuacje gdzie rozmowy naturalnie się zdarzają: gotowanie razem, podróż samochodem, wspólny sport.</p>
+      </div>
+      <div class="pc">
+        <div class="pc-label">Konflikty</div>
+        <div class="pc-title">Wybieraj bitwy strategicznie</div>
+        <p>Steinberg: rodzice którzy walczą o wszystko — tracą wpływ na rzeczy ważne. Poddaj się w sprawach nieistotnych: wygląd, muzyka, bałagan w pokoju. Zachowaj autorytet dla zdrowia, bezpieczeństwa i wartości fundamentalnych.</p>
+      </div>
+      <div class="pc">
+        <div class="pc-label">Social media</div>
+        <div class="pc-title">Umowa z logiką, nie zakaz z siły</div>
+        <p>Haidt: idealnie — bez social media do 16. Jeśli niemożliwe — jasna umowa: kiedy, ile, w jakich warunkach. Telefon poza sypialnią w nocy. Wyjaśnij biologię dopaminy — logika działa lepiej niż zakaz.</p>
+      </div>
+      <div class="pc">
+        <div class="pc-label">Twoje życie</div>
+        <div class="pc-title">Modeluj, nie tylko nakazuj</div>
+        <p>Nastolatek obserwuje czy żyjesz zgodnie z tym co głosisz. Twój stosunek do pracy, błędów, relacji, stresu — to jest podręcznik życia. Nie musisz być ideałem — bądź autentyczny i przyznawaj się do pomyłek.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="dodont">
+    <div class="do-box">
+      <div class="dd-label">✓ Rób</div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Słuchaj bez oceniania gdy mówi o problemach rówieśniczych</span></div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Pomóż znaleźć mentora poza rodziną</span></div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Pozwól podejmować decyzje dotyczące własnego życia — i żyć z konsekwencjami</span></div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Dziel się własnymi dylematami i błędami — modeluj refleksyjność</span></div>
+    </div>
+    <div class="dont-box">
+      <div class="dd-label">✗ Unikaj</div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Walki o każdy detal — tracisz wpływ na rzeczy ważne</span></div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Czytania wiadomości bez zgody — niszczy zaufanie bezpowrotnie</span></div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Bagatelizowania emocji <em>"zmaturujesz, zapomnisz"</em></span></div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Decydowania o wyborze szkoły czy kierunku zamiast dziecka</span></div>
+    </div>
+  </div>
+
+</div><!-- /phase 3 -->
+
+
+<!-- ══════════════════════════════════════
+     ETAP V · 16–18 lat
+═══════════════════════════════════════ -->
+<div class="phase" id="p4">
+
+  <div class="phase-header">
+    <div>
+      <div class="phase-num">V</div>
+      <div class="phase-tag">16–18 lat</div>
+      <div class="phase-title">Wejście w dorosłość</div>
+      <p class="phase-intro">Kora prefrontalna funkcjonuje już wystarczająco do złożonego planowania i refleksji etycznej. Arnett: "wyłaniająca się dorosłość" 18–25 to nowa faza życia — ani adolescencja, ani dorosłość. Przygotowanie zaczyna się teraz. Twoja rola: konsultant na żądanie, nie zarządzający projektem.</p>
+    </div>
+    <div class="science-box">
+      <div class="science-box-label">Podstawy naukowe</div>
+      <p>Baumeister: wola jest zasobem wyczerpalnym — ucz strategii zarządzania energią, nie tylko siły woli. Marcia: tożsamość osiągnięta = aktywna eksploracja + świadome zobowiązanie do wartości. Seligman PERMA: dobrostan = pozytywne emocje + zaangażowanie + relacje + sens + osiągnięcia. Frankl: sens życia nie może być narzucony — musi być odkryty.</p>
+    </div>
+  </div>
+
+  <div class="goal-box">
+    <div class="goal-icon">🎯</div>
+    <div class="goal-text">
+      <strong>Główny cel etapu</strong>
+      Pełna autonomia z refleksją. Dorosłe dziecko powinno wychodzić z domu ze sprawnym systemem zarządzania sobą, poczuciem własnych wartości i zdolnością do inicjowania działań bez zewnętrznego impulsu.
+    </div>
+  </div>
+
+  <div class="traits-section">
+    <div class="s-title">Jak rozwijać każdą cechę</div>
+    <div class="traits-grid">
+      <div class="tc">
+        <div class="tc-label">Planowanie i organizacja</div>
+        <div class="tc-title">Własny system — bez twojej ingerencji</div>
+        <p class="tc-body">Pełna autonomia planowania. Cotygodniowe przeglądy własne: co zrobiłem, co planuję, co mi przeszkadza. Nauka priorytetyzacji — wszystko jest pilne vs. nic nie jest ważne to najczęstsza pułapka. Nie przypominaj o deadline'ach.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Sprawczość i odpowiedzialność</div>
+        <div class="tc-title">Zarządzanie własnym życiem logistycznie</div>
+        <p class="tc-body">Własne konto, własny budżet, własne decyzje — łącznie z błędami. Bilet, rejestracja na studia, umówienie wizyty lekarskiej — sam. Jeśli nie umie w 17 lat, nauczy się w 25, z dużo wyższą ceną za błąd.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Otwartość</div>
+        <div class="tc-title">Szukanie tego z czym się nie zgadzasz</div>
+        <p class="tc-body">Podróże samodzielne. Czytanie i słuchanie perspektyw które odrzucasz. <em>Steel-manning</em>: ćwicz przedstawianie przeciwnego stanowiska lepiej niż przeciwnik. Najważniejsza umiejętność intelektualna na rynku pracy i w relacjach.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Zdolności interpersonalne</div>
+        <div class="tc-title">Negocjacje, liderstwo, networking</div>
+        <p class="tc-body">Przewodzenie czemuś: drużyna, projekt, organizacja. Negocjacje: wynagrodzenie, umowy. Networking przez dawanie wartości, nie zbieranie kontaktów. Cialdini: zasady wpływu jako narzędzie obrony i skuteczności w życiu zawodowym.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Zdolność do ryzyka</div>
+        <div class="tc-title">Kalkulacja ryzyka jako kompetencja</div>
+        <p class="tc-body">Kahneman, Taleb: probabilistyczne myślenie. <em>"Jaka jest najgorsza konsekwencja? Jak prawdopodobna? Jak odwracalna?"</em> Ryzyko bez kalkulacji to brawura. Z kalkulacją — to odwaga. Ucz tej różnicy explicite. Unikaj zarówno paraliżu jak i brawury.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Pewność siebie</div>
+        <div class="tc-title">Tożsamość zakorzeniona w wartościach</div>
+        <p class="tc-body">Marcia: ćwiczenie: <em>"Jakie są moje 5 wartości? Jak działam kiedy są zagrożone?"</em> Pewność siebie bez wartości to arogancja. Z wartościami — to integralność. Różnica widoczna w każdej trudnej decyzji życiowej.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Orientacja na przyszłość</div>
+        <div class="tc-title">Wizja — nie plan, ale kierunek</div>
+        <p class="tc-body">Frankl: <em>"Co chcesz zostawić po sobie?"</em> zamiast <em>"co chcesz robić?"</em>. Pomóż budować wizję 10-letnią — nie plan roczny. Wizja nadaje kierunek, plan — tylko kroki. Twoja rola: słuchać i pytać, nie projektować za dziecko.</p>
+      </div>
+      <div class="tc">
+        <div class="tc-label">Kreatywność</div>
+        <div class="tc-title">Tworzenie z intencją wpływu</div>
+        <p class="tc-body">Johnson: kreatywność to łączenie istniejących idei w nowych konfiguracjach. Projekt z realnym wpływem: startup, aplikacja, performance, artykuł, badanie. Uczenie się z różnych dziedzin i budowanie mostów — sekret innowacji.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="activities-section">
+    <div class="s-title">Praktyczne aktywności</div>
+    <div class="act-list">
+      <div class="act-item">
+        <div class="act-dot">🏢</div>
+        <div>
+          <div class="act-title">Praca lub staż w realnym środowisku zawodowym</div>
+          <p class="act-body">Nie dla CV — dla kalibracji wyobrażeń o pracy i świecie. Konfrontacja <em>"co myślałem vs. jak jest"</em> jest nieoceniona przed wyborem studiów. Kontakt z prawdziwymi problemami, decyzjami, hierarchiami zmienia perspektywę bardziej niż rok szkolny.</p>
+        </div>
+      </div>
+      <div class="act-item">
+        <div class="act-dot">✈️</div>
+        <div>
+          <div class="act-title">Samodzielna podróż lub gap experience (bez rodziców)</div>
+          <p class="act-body">Wyjazd z przyjaciółmi lub solo — logistyka, budżet, nieprzewidziane sytuacje. Marcia: moratorium tożsamościowe wymaga fizycznej przestrzeni od środowiska domowego. To narzędzie formacyjne, nie luksus.</p>
+        </div>
+      </div>
+      <div class="act-item">
+        <div class="act-dot">📓</div>
+        <div>
+          <div class="act-title">Regularne pisanie — journaling lub refleksja tygodniowa</div>
+          <p class="act-body">Pennebaker: regularne pisanie o doświadczeniach i emocjach ma udowodniony wpływ na dobrostan i klarowność myślenia. 10–15 minut. <em>"Co się dzieje? Co o tym myślę? Co z tego wynika?"</em> Nawyk który wraca przez całe życie.</p>
+        </div>
+      </div>
+      <div class="act-item">
+        <div class="act-dot">🚀</div>
+        <div>
+          <div class="act-title">Długoterminowy projekt własny z zobowiązaniem (min. 6 miesięcy)</div>
+          <p class="act-body">Cokolwiek: startup, badanie, artystyczny projekt, sportowe osiągnięcie. Duckworth: grit buduje się przez trudne, długoterminowe, sensowne doświadczenia — właśnie takie. Bez długoterminowego projektu trudno zbudować tę cechę inaczej.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="parenting-section">
+    <div class="s-title">Styl wychowania</div>
+    <div class="parenting-grid">
+      <div class="pc">
+        <div class="pc-label">Twoja rola</div>
+        <div class="pc-title">Konsultant na żądanie</div>
+        <p>Pytasz <em>"czy mogę ci coś powiedzieć?"</em> zanim dasz radę. Czekasz na zaproszenie. Twoje doświadczenie jest zasobem — nie instrukcją obsługi. Największy błąd: traktować 17-latka jak 12-latka bo czujesz lęk przed jego odejściem.</p>
+      </div>
+      <div class="pc">
+        <div class="pc-label">Decyzje kluczowe</div>
+        <div class="pc-title">Studia, praca, kierunek — jego wybór</div>
+        <p>Możesz podzielić się perspektywą. Możesz zadawać pytania. Nie możesz decydować. Jeśli wybierze <em>"źle"</em> — nauczy się więcej niż gdybyś wybrał <em>"dobrze"</em>. Poczucie sprawczości ważniejsze niż optymalna ścieżka.</p>
+      </div>
+      <div class="pc">
+        <div class="pc-label">Finanse</div>
+        <div class="pc-title">Stopniowe przejście na autonomię</div>
+        <p>Własne konto, miesięczny budżet na ubrania, wyjścia, transport. Niech zarządza i niech popełnia błędy teraz — kiedy konsekwencje są jeszcze małe. Finansowa samodyscyplina buduje się przez praktykę.</p>
+      </div>
+      <div class="pc">
+        <div class="pc-label">Relacja</div>
+        <div class="pc-title">Buduj przyjaźń z dorosłym dzieckiem</div>
+        <p>Stopniowo przechodź z relacji rodzic-dziecko do relacji dorosły-dorosły. Dziel się własnymi wątpliwościami i błędami. Wzajemność i autentyczność — nie autorytarność — to co was połączy na następne 50 lat.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="dodont">
+    <div class="do-box">
+      <div class="dd-label">✓ Rób</div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Pytaj "czy mogę powiedzieć?" zanim dajesz radę</span></div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Daj własne konto i budżet — z prawem do błędów</span></div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Dziel się własnymi dylematami i błędami życiowymi</span></div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Pozwól na "złe" wybory studiów czy pracy — to jego życie</span></div>
+    </div>
+    <div class="dont-box">
+      <div class="dd-label">✗ Unikaj</div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Wybierania studiów / uczelni za dziecko — nawet subtelnie</span></div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Finansowej nadopiekuńczości — odbiera motywację do samodzielności</span></div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Traktowania każdego kryzysu jako katastrofy — twój spokój to ich kotwica</span></div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Braku własnego życia poza dzieckiem — twoje spełnienie jest jego modelem</span></div>
+    </div>
+  </div>
+
+</div><!-- /phase 4 -->
+
+
+<!-- ══════════════════════════════════════
+     SZYBKI PRZEWODNIK · 10 cech
+═══════════════════════════════════════ -->
+<div class="phase" id="p5">
+
+  <div style="margin-bottom:40px">
+    <div class="phase-tag">Streszczenie</div>
+    <div class="phase-title" style="font-family:'Lora',serif; font-size:28px; font-weight:700; margin-bottom:12px; line-height:1.2">Szybki przewodnik — 10 cech</div>
+    <p class="phase-intro">Jedna tabela z metodą, kluczową aktywnością i najczęstszym błędem dla każdej z 10 cech — bez względu na wiek. Bazuje na badaniach Bandury, Dweck, Gottmana, Duckworth, Amabile i Sandseter.</p>
+  </div>
+
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>Cecha</th>
+          <th>Metoda naukowa</th>
+          <th>Najlepsza aktywność</th>
+          <th>Najczęstszy błąd rodzica</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sprawczość</td>
+          <td>Unikaj wyręczania. Bandura: każda rzecz zrobiona samodzielnie zwiększa "poczucie własnej skuteczności". Warunek: możliwość porażki musi być realna.</td>
+          <td>Realne obowiązki domowe z konsekwencjami zaniedbania. Własne projekty od zera.</td>
+          <td>Robienie za dziecko gdy trwa za długo lub wychodzi krzywo.</td>
+        </tr>
+        <tr>
+          <td>Odpowiedzialność</td>
+          <td>Natural consequences (Dreikurs): zamiast kar — logiczne konsekwencje wynikające z sytuacji. Dziecko uczy się z rzeczywistości, nie z kary.</td>
+          <td>Stałe obowiązki domowe od 3. roku życia. Kieszonkowe z realnym zarządzaniem budżetem.</td>
+          <td>Ratowanie przed konsekwencjami — "tym razem wyjątek".</td>
+        </tr>
+        <tr>
+          <td>Pewność siebie</td>
+          <td>Dweck: chwal wysiłek i strategię, nie wynik ani talent. Rośnie przez kompetencję, nie pochwały.</td>
+          <td>Mistrzostwo w jednej dziedzinie z regularnym postępem. Publiczne prezentacje.</td>
+          <td>Chwalenie: "jesteś taki zdolny/mądry" — tworzy lęk przed trudnymi zadaniami.</td>
+        </tr>
+        <tr>
+          <td>Kreatywność</td>
+          <td>Amabile: zewnętrzne nagrody za kreatywność ją tłumią. Nuda jest katalizatorem. Brak instrukcji ważniejszy niż dostęp do materiałów.</td>
+          <td>Wolna zabawa z materiałami nieustrukturyzowanymi. Projekty z otwartym końcem.</td>
+          <td>Pokazywanie jak ma wyglądać wynik. Ekrany jako wypełnienie nudy.</td>
+        </tr>
+        <tr>
+          <td>Otwartość</td>
+          <td>Celowa ekspozycja na różnorodność środowisk, perspektyw i doświadczeń. Nagradzanie pytań, nie odpowiedzi.</td>
+          <td>Podróże, wolontariat, dyskusje przy stole z argumentacją. Czytanie biografii.</td>
+          <td>Ochrona przed trudnymi pytaniami i nieprzyjemnymi perspektywami.</td>
+        </tr>
+        <tr>
+          <td>Zdolności interpersonalne</td>
+          <td>Gottman emotion coaching: nazywanie emocji swoich i cudzych. Teoria umysłu buduje się przez czytanie fiction i rozmowę o emocjach postaci.</td>
+          <td>Czytanie interaktywne (z pytaniami o emocje). Sport zespołowy. Nieinterweniowanie w konflikty rówieśnicze.</td>
+          <td>Rozwiązywanie konfliktów zamiast dziecka — helicopter parenting relacyjny.</td>
+        </tr>
+        <tr>
+          <td>Planowanie</td>
+          <td>Locke & Latham: konkretne, mierzalne cele zwiększają wysiłek. Systemy planowania muszą być wybrane przez dziecko — autonomia jest kluczem do przestrzegania.</td>
+          <td>Własny planer tygodniowy od 7. roku życia. Projekty wielomiesięczne z etapami.</td>
+          <td>Planowanie za dziecko. Przypominanie o deadline'ach zamiast pozwolenia na konsekwencje.</td>
+        </tr>
+        <tr>
+          <td>Organizacja pracy</td>
+          <td>Zimmerman: samoregulacja w nauce musi być aktywnie ćwiczona przez praktykę, nie teorię. Habit stacking — nowe nawyki do istniejących rytuałów.</td>
+          <td>Stałe rytuały dnia (pora odrabiania lekcji, sprzątania). GTD uproszczony od 10. roku życia.</td>
+          <td>Organizowanie przestrzeni i harmonogramu za dziecko — nie uczy jak organizować.</td>
+        </tr>
+        <tr>
+          <td>Zdolność do ryzyka</td>
+          <td>Sandseter: risky play jest biologicznie potrzebna. Rosenfeld: nadmiernie chronione dzieci wykazują wyższy lęk w dorosłości. Twoja reakcja na upadek jest ważniejsza niż sam upadek.</td>
+          <td>Risky play fizyczna (wspinanie, rower). Wyzwania społeczne (prezentacje, debaty). Pierwsze samodzielne decyzje finansowe.</td>
+          <td>Podbieganie po każdym potknięciu. Nadmierna ochrona przed niepowodzeniem.</td>
+        </tr>
+        <tr>
+          <td>Orientacja na przyszłość (nie życie przeszłością)</td>
+          <td>Mischel: zdolność odraczania gratyfikacji buduje się przez praktykę od 2. roku życia. Frankl: sens poza sobą jest silniejszym motywatorem niż cele własne. Trening uważności obniża ruminację.</td>
+          <td>Analiza błędów: "Co zrobię inaczej?" zamiast "Dlaczego to zepsułeś?". Oszczędzanie na cel. Journaling tygodniowy od 16. roku życia.</td>
+          <td>Karanie za błędy zamiast analizowania. Rozpamiętywanie porażek przy dziecku.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="science-box" style="margin-bottom:40px; border-radius: var(--radius);">
+    <div class="science-box-label">Kluczowa zasada ponad wiekiem</div>
+    <p>Teoria społecznego uczenia się Bandury jest jednoznaczna: <strong style="color:#2A4A2F">dziecko nie robi tego co mu każesz — robi to co ty robisz.</strong> Twój stosunek do pracy, błędów, planowania, ryzyka i relacji to podręcznik życia który pisze się przez 18 lat. Żadna aktywność ani metoda nie zastąpi modelowania przez autentyczne życie rodzica.</p>
+  </div>
+
+  <div class="dodont">
+    <div class="do-box">
+      <div class="dd-label">✓ Zasady ponadczasowe</div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Chwal wysiłek i proces, nigdy tylko wynik lub talent (Dweck)</span></div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Pozwól na naturalne konsekwencje błędów — bez ratowania (Dreikurs)</span></div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Dawaj wybory z konsekwencjami — i szanuj podjęte decyzje (Bandura)</span></div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Pytaj "Co zrobiłbyś inaczej?" zamiast "Dlaczego to zepsułeś?" (Frankl)</span></div>
+      <div class="dd-item"><span class="dd-icon">✓</span><span>Kolacja bez telefonu — codziennie (Gottman)</span></div>
+    </div>
+    <div class="dont-box">
+      <div class="dd-label">✗ Błędy przez całe 18 lat</div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Robienie za dziecko tego co może zrobić samo — niszczy sprawczość</span></div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Porównywanie do innych dzieci — buduje tożsamość z zewnętrznej walidacji</span></div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Utrzymywanie kontroli menedżerskiej za długo — opóźnia dojrzałość</span></div>
+      <div class="dd-item"><span class="dd-icon">✗</span><span>Mówienie "bo tak powiedziałem" zamiast wyjaśnienia logiki zasady</span></div>
+    </div>
+  </div>
+
+</div><!-- /phase 5 -->
+
+</div><!-- /container -->
+
+<footer>
+  Źródła: Bowlby · Ainsworth · Baumrind · Erikson · Piaget · Vygotski · Dweck · Bandura · Duckworth · Gottman · Amabile · Csikszentmihalyi · Sandseter · Steinberg · Haidt (2024) · Seligman · Frankl · Mischel · Damon · Dreikurs · Ratey · Pennebaker · Marcia<br>
+  Plan Rozwoju Dziecka 2–18 · opracowanie syntetyczne
+</footer>
+
+<script>
+function show(n) {
+  document.querySelectorAll('.phase').forEach((p, i) => p.classList.toggle('active', i === n));
+  document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', i === n));
+  const nav = document.querySelector('.sticky-nav');
+  const targetBtn = document.querySelectorAll('.nav-btn')[n];
+  targetBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  window.scrollTo({ top: nav.offsetTop - 2, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
